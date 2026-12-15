@@ -1,34 +1,38 @@
 ---
 name: execute
-description: Carry out a planned software task or a whole implementation plan, or resume from a checkpoint. Check the result against its acceptance criteria and report the evidence or the blocker.
+description: Carry out or resume one task, selected tasks or an entire accepted software plan. Coordinate dependencies, implement or investigate, independently verify the delivered result and correct defects in scope.
 ---
 
 # Execute
 
-Read the user's selection and the corresponding Plan handoff. Work and report in the user's language. The coordinator owns scope, integration, communication with the user, and the final verification record.
+Deliver the assigned result on an identifiable version, with evidence of what the consumer gets. Use the user's language in conversation, assignments and written artifacts. Preserve project conventions and machine-readable identifiers.
 
-## Establish the execution scope
+## Establish authority
 
-1. For a topic, read its brief, decisions, acceptance criteria and task graph. Work on eligible tasks and verify the combined result against the topic criteria. For a single task, read its card and the applicable topic context. Use accepted prerequisite outputs and keep execution within the selected task. When addressing review findings, recover the selected card, criteria and reviewed version first. Confirm the current target before changing it. Report a missing prerequisite that falls outside the selection. A completed investigation unlocks dependent work only when it supplies the specific evidence or decision that work needs.
-2. Confirm the current brief and task versions, actual artifacts, relevant project rules, and prerequisite evidence. Treat card status as a starting point for inspection. On resume, reconcile the checkpoint with current inputs, files, in-flight assignments, and actions with uncertain outcomes. Recheck affected evidence when inputs changed.
-3. Read and apply [Independent review](../independent-review/SKILL.md) in preparation mode to select checks and evidence. Acceptance and behavior is mandatory for each task and for the integrated result of a whole topic. Include the other applicable axes and checks required by the plan or project. Update the selection if material risks change.
+Find the accepted `brainstorm.md`, `plan.md`, original cards under `tasks/`, any applicable updates in `tasks/updates/` and the user's execution request. Acceptance and assignment can be in one message. Acceptance alone stops at recording that decision. Reuse an existing acceptance. If a required decision is missing or the named version is obsolete, report the exact discrepancy before proceeding. Never infer consent from files or silently substitute another revision.
 
-## Execute and coordinate
+For “continue”, recover the last unambiguous unfinished assignment in this conversation. Reconcile it with the shared record and the actual work. A recent entry from another chat cannot select the assignment. If necessary, show the competing scopes and ask which one to resume.
 
-- Work inline for closely coupled steps. Use a worker subagent for a bounded investigation or eligible task when it can return a distinct result and delegation is available and permitted. Parallelize only with disjoint write scopes or isolated workspaces and an agreed integration owner. Reassess eligibility after accepting each prerequisite output.
-- Give workers the task ID, objective, relevant input versions and references, permitted workspace and write scope, output and evidence requirements, and conditions for returning a blocker. Ask them to report observed checks and unresolved items. The coordinator checks returned versions and integrates the result.
-- Run author checks and capture their actual outcomes. Apply Independent review to the pinned result and selected axes. For a consequential design choice, run the solution axis on the proposed approach early when its findings could affect implementation. Give corrections to an implementer, pin the revised result, and repeat the affected checks before acceptance.
+Read [journal operations](references/journal.md) and [dispatch](references/dispatch.md) before starting or resuming. Use the bundled [journal CLI](scripts/journal.py) against the same project journal across worktrees. Keep accepted files immutable. If the journal is unavailable, the active chain is uncertain or a replacement is pending, suspend affected assignments, work and acceptance until reconciled.
 
-## Handle blockers
+Check the **entire requested selection before dispatch**. Report blockers up front. If a missing prerequisite needs work outside scope, present the exact expanded and feasible reduced selections and wait for the user's choice. Dependencies already in scope run in their normal order.
 
-Identify the affected task, criterion, or check and the input needed to continue. Resolve technical difficulties within the authorized goal and keep independent work moving. When executing the whole topic, pick up an eligible missing prerequisite within scope. When executing a single task, report missing results from outside that task.
+## Run the assignment
 
-Return to the user when a decision would materially change the expected behavior, acceptance criteria, or authorized scope. Explain what was discovered, the options and implications, and which work awaits the decision. Update the affected plan before acting on changed scope. For unavailable evidence, access, data, or an independent reviewer, name the precise missing input and the conditions for resuming.
+- **One selected card** — the primary agent implements it personally and organizes independent checks.
+- **Several selected cards** — the primary agent coordinates. Assign each card to a distinct implementer in a fresh context even when only one card is ready. Keep the agreed role through corrections. If a necessary assignment cannot be made, record the gap and advance other authorized work.
 
-Before yielding, record a checkpoint with the task or topic ID, current inputs, actual artifact locations and versions, completed work, check outcomes, pending actions, blocker, and next safe step. Make it readable in a fresh conversation with access to those inputs. Record an uncertain launch or external action as uncertain and reconcile it before retrying.
+Repeat for each card, including updates and integration.
 
-## Deliver the result
+1. Reconcile the current plan, authority, base, guarantees, resources and actual environment. Obtain any mandatory observations **before** claiming the card. Bind one owner and attempt to the checked inputs. Confirm the working copy before the first edit.
+2. Follow [implementation and author checks](references/implementation.md). Verify important architectural choices independently before dependent edits. Prepare the complete result relative to the agreed base.
+3. Run the [acceptance and correction cycle](references/acceptance.md) internally. Apply [independence](references/independence.md), the [review method](references/review-method.md) and [reviewer briefs](references/reviewer-briefs.md). After corrections check previous findings first, then obtain a fresh full review of that same version. Missing mandatory evidence prevents `VERIFIED`.
+4. Reconcile again at acceptance. Release eligible successors within scope as soon as their own conditions hold. For a whole plan, demonstrate the combined result against the plan and brief, including independent review of the actual combined version.
 
-Use the [execution handoff](references/execution-handoff.md) for the result and any checkpoint. If Independent review is unavailable, continue authorized work and record the required independent checks as pending.
+At **any** step, including preflight, apply [input changes and challenges](references/input-changes.md) immediately if evidence undermines an input guarantee, an input changes or an update card is involved. Record even out-of-scope effects. Registration alone grants no permission to repair or execute additional cards.
 
-Return the report in the conversation. If the user requests a file or the project provides a writable location for execution artifacts, save it there and include its path. The user can request a separate Review later. Execute runs its own mandatory checks during this invocation.
+## Stop at the agreed boundary
+
+Resolve technical problems within scope. Report critical obstacles immediately with affected work, evidence, consequences and the condition for resuming. Continue independent work where authorized. Pause affected actions when the required outcome changes or a new product decision is needed (manual return to `brainstorm`), or when the accepted architecture, decomposition, base rule or acceptance obligations need revision under the same goal (manual return to `plan`). Preserve the evidence and exact versions. Wait for the user to initiate the return, accept revised inputs and authorize resumption.
+
+Give the outcome for the selected scope, changes, verified versions, material limitations and links to results and evidence. For unfinished work include the checkpoint and next safe step. Distinguish card verification, combined readiness and the user's acceptance of the stage. Stop for the user. An independent audit via `review`, publication or deployment needs its own request.

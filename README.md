@@ -1,83 +1,77 @@
 # Engineering Workflow Skills
 
-These agent skills bring the division of responsibilities familiar from large engineering teams into your project. You own the product decision. An analyst helps you define what success looks like, an engineer plans and implements the change, and independent reviewers check the result against the same brief.
-
-Start with a bug report, a feature request, or an area worth investigating. You choose when to move from discovery to planning and implementation. Each stage leaves a Markdown handoff, so another agent can pick up the work in a fresh chat.
+Start with a bug report, a feature request or a question about a codebase. These five skills help a coding agent investigate the issue, agree on a testable outcome with you, plan the work and verify the result. You choose which stages to run. You can also ask for an independent review of existing work.
 
 ## Install
 
-With Node.js and npm installed, run this command from your project root to install all five skills together.
+From your project root, with Node.js and npm installed, run the following commands. Choose your agent and **Project** scope if prompted.
 
 ```sh
 npx skills@latest add MikhailPotter/skills --skill "*"
-```
-
-Choose your agent and select **Project** if prompted for the installation scope. The command installs the four workflow skills and their shared review helper.
-
-## Try it on your own bug
-
-Open a chat with your coding agent in the project where you installed the skills. Select the `problem` skill and describe one bug. The examples below use `$skill` mentions. If your agent uses a skill menu or another syntax, select the named skill there and send the text that follows. Include what you did, what happened, and what you expected. For example:
-
-```text
-$problem I saved Europe/Paris as my time zone in Settings. When I refreshed the page, it showed UTC again. I expected my saved choice to stick.
-```
-
-The agent checks the relevant code and may ask a follow-up question. You get a short brief in the chat with the symptom, the expected behavior, and a way to tell whether a fix worked. For this bug, the check could be:
-
-> Save Europe/Paris, refresh Settings, and check that the selected time zone is still Europe/Paris.
-
-Once the brief matches your bug, send this in the same chat:
-
-```text
-$plan Use the brief above to plan the fix. Include a regression test for the refresh case.
-```
-
-You get a plan with tasks and acceptance criteria. When you're ready for code changes, send:
-
-```text
-$execute Implement the plan above and show whether the saved time zone survives a refresh.
-```
-
-Execute reports the changes and verification results, including any checks it couldn't complete. For another example, [follow a lost editor draft from bug report through independent review](docs/workflow.md).
-
-### Check your installation
-
-If the skill is missing from your agent’s skill list, run the following command from your project root.
-
-```sh
 npx skills@latest list
 ```
 
-Look for five entries from `MikhailPotter/skills`: `execute`, `independent-review`, `plan`, `problem`, and `review`.
+Look for `brainstorm`, `plan`, `execute`, `review` and `independent-review`. Use an agent that can launch separate reviewers in fresh contexts. If a required reviewer is unavailable, the agent reports the gap and leaves the check open.
 
-## How the team works
-
-| Skill | Responsibility | What passes to the next person or agent |
-|---|---|---|
-| [Problem](skills/problem/SKILL.md) | Like a product analyst, the agent investigates what it can, asks you about decisions that change the goal, then tells you how it understood the request. | A brief with scope, a concrete success check, and open questions. A discovery-only request can end with findings. |
-| [Plan](skills/plan/SKILL.md) | Like a technical lead, the agent starts with one task and splits it when a piece can be accepted separately or unlocks another decision. | A versioned topic with task IDs, acceptance criteria, dependencies, and a starting point. |
-| [Execute](skills/execute/SKILL.md) | A coordinator owns the selected task or topic. It can delegate bounded work, integrate the results, and arrange independent checks. | A result tied to a revision and evidence, or a checkpoint recording the blocker and what would allow work to resume. |
-| [Review](skills/review/SKILL.md) | Independent reviewers assess a plan before implementation or a specific result afterward. You can also request a re-review after a correction. | A report linking findings to criteria and evidence. Changes to the plan go back to Plan. Corrections to the result go back to Execute. |
-
-**When new evidence changes the scope, the decision comes back to you.** The coordinator explains the options and continues any work that can proceed independently. Once you decide, the affected plan and criteria are updated before work resumes.
-
-**Execute includes verification.** Both Execute and Review use [Independent review](skills/independent-review/SKILL.md), the fifth skill in the bundle. Each question requiring independent judgment goes to a reviewer who did not author the change. They receive the brief, criteria, and exact revision in a fresh context. If a required reviewer is unavailable, that check stays pending.
-
-## Updates
-
-See the [release notes](RELEASE-NOTES.md) for changes and migration guidance.
-
-To update these five project skills, run this command from the project where you installed them:
+**For versioned briefs, plans and execution**, use macOS or Linux with Python 3.9+, SQLite support and PyYAML 6. Check the Python environment your agent uses.
 
 ```sh
-npx skills@latest update --project execute independent-review plan problem review
+python3 -c 'import sys, sqlite3, yaml; print(sys.version, sqlite3.sqlite_version, yaml.__version__)'
 ```
+
+If PyYAML is missing, run `python3 -m pip install 'PyYAML>=6,<7'` in that virtual environment. The skills do not install Python dependencies. An investigation that ends with an answer and a standalone review need no journal.
+
+## Try it on a bug
+
+Open a chat in the project. The examples use `$skill` mentions. If your agent uses a menu, select the named skill there. Send each message after reading the previous result, using the revision IDs the agent actually presents.
+
+```text
+$brainstorm I saved Europe/Paris in Settings. After a refresh, the time zone showed UTC again. Help me define the fix.
+```
+
+The agent checks the project and asks about choices that could change the outcome. For example, does the reset happen after Settings confirms the save? A brief might require that after confirmation, refreshing Settings under the same account still shows Europe/Paris.
+
+```text
+$plan I accept brief r1. Plan the fix and include a regression test for the refresh case.
+```
+
+Read the proposed approach, task cards and checks. If the plan covers the right work, choose one task, several tasks or the whole plan.
+
+```text
+$execute I accept plan p1. Execute the whole plan and show whether the saved time zone survives a refresh.
+```
+
+**Acceptance alone stops the stage.** You can accept a revision and request the next step together, as above. Answering a question settles only that question. Verification leaves the final decision with you. Publication and deployment require separate instructions.
+
+[Follow a lost editor draft through planning, execution and review](docs/workflow.md).
+
+## Choose a skill
+
+| Skill | When to use it | What you get |
+|---|---|---|
+| [Brainstorm](skills/brainstorm/SKILL.md) | Diagnose a symptom, compare options or define a change. | An evidence-based answer, or a brief with scope and acceptance examples for your decision. |
+| [Plan](skills/plan/SKILL.md) | Turn an accepted brief into a technical approach. | A versioned plan with task cards, dependencies and checks. |
+| [Execute](skills/execute/SKILL.md) | Carry out or resume selected work from an accepted plan. | Changes, independent checks and evidence for the delivered version, or a checkpoint with remaining obstacles. |
+| [Review](skills/review/SKILL.md) | Audit a brief, plan, library or change, including work created outside this workflow. | A read-only report on a specific version, with findings, evidence and limits. |
+| [Independent review](skills/independent-review/SKILL.md) | Check a focused question such as whether retries preserve order. | Independent observations within that scope. This helper also supports checks inside other stages. |
+
+## Keep work across sessions
+
+Use **one private SQLite journal per project** on a local disk. All chats and worktrees share its absolute path and the same skill release. In Git the default is `engineering-work.sqlite` in the common Git directory. Outside Git, choose a stable private directory outside replaceable work copies. Keep each revision accessible to all workers. Give a new chat the topic ID, journal path, revision locations and the work you want it to resume.
+
+Give concurrent workers distinct physical directories. On case-insensitive filesystems, paths differing only in capitalization can point to the same directory and escape the journal's conflict check. Use one consistent spelling for each path. The [journal guide](skills/execute/references/journal.md) explains how cooperating agents record decisions, reconcile interruptions and verify assignments.
+
+## Upgrade from v0.1.0
+
+`brainstorm` replaces `problem`. Pause active work, preserve existing handoffs and rerun the [installation command](#install) for all five skills. Retire the old `problem` skill from the same installation scope and update any saved prompts. Check the skill list before resuming.
+
+Bring the previous brief, decisions, plan and evidence to Brainstorm. The agent can reuse a verifiable accepted brief. If its wording or acceptance is uncertain, review and accept a new revision. Ask Plan to reconcile earlier work and prepare the current package. Accept it and explicitly assign the remaining work. An old handoff alone cannot authorize execution. See the [release notes](RELEASE-NOTES.md).
 
 ## Feedback and contributions
 
-For installation issues, [open an issue](https://github.com/MikhailPotter/skills/issues) with your agent, the output of `npx skills@latest --version`, the command you ran, and the result you saw.
+For installation issues, [open an issue](https://github.com/MikhailPotter/skills/issues) with your agent, the output of `npx skills@latest --version`, the command and the observed result. Remove private details first.
 
-Before submitting a pull request, run `python3 scripts/check-install.py` from your checkout with Node.js, npm, Git, and Python 3 installed. The check installs the checkout into a temporary project and verifies the bundle and its documentation links.
+Before submitting a pull request, run `python3 scripts/check-install.py` from your checkout with Git, Node.js, npm and the Python environment described above.
 
 ## License
 

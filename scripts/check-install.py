@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 from urllib.parse import unquote, urlsplit
@@ -10,11 +11,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = {
-    "execute": "execution-handoff.md",
-    "independent-review": "result-axes.md",
-    "plan": "topic-and-tasks.md",
-    "problem": "problem-brief.md",
-    "review": "axes-and-report.md",
+    "brainstorm": "brief-checks.md",
+    "execute": "acceptance.md",
+    "independent-review": "review-method.md",
+    "plan": "cards.md",
+    "review": "targets.md",
 }
 
 
@@ -43,6 +44,25 @@ def check_links(document):
             raise SystemExit(f"{document}: missing heading {link}")
 
 
+def check_bundle(skills):
+    # Template links resolve in a topic folder after the agent creates a plan.
+    templates = {
+        skills / "brainstorm/assets/brainstorm.md": "brainstorm.md",
+        skills / "plan/assets/plan.md": "plan.md",
+        skills / "plan/assets/task.md": "tasks/T1.md",
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        topic = Path(tmp)
+        (topic / "tasks").mkdir()
+        for source, name in templates.items():
+            shutil.copyfile(source, topic / name)
+        for name in templates.values():
+            check_links(topic / name)
+    for document in skills.rglob("*.md"):
+        if document not in templates:
+            check_links(document)
+
+
 def check_install(project):
     subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
     subprocess.run(
@@ -61,8 +81,7 @@ def check_install(project):
             if not required.is_file():
                 raise SystemExit(f"Missing installed file: {required}")
         subprocess.run(["diff", "-qr", str(ROOT / "skills" / name), str(skill)], check=True)
-        for document in skill.rglob("*.md"):
-            check_links(document)
+    check_bundle(installed)
 
 
 def main():
@@ -71,8 +90,9 @@ def main():
         cwd=ROOT,
     )
     for path in files.split(b"\0"):
-        if path:
+        if path and not path.startswith(b"skills/"):
             check_links(ROOT / os.fsdecode(path))
+    check_bundle(ROOT / "skills")
     work = ROOT / ".work"
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work, prefix="check-install-") as temp:

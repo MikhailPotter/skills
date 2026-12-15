@@ -1,44 +1,61 @@
 # Walk through a draft-saving issue
 
-## Start with a user report
+A writer refreshed the editor and lost the last paragraph. This example follows one possible investigation. Use the actual topic, revision and task IDs your agent returns.
 
-Choose **Problem** and ask “A writer refreshed the editor and lost their last paragraph. Help me pin down what we need to fix.” Give the agent access to the relevant project files and answer questions about what the writer observed.
+## Define the promise
 
-## From Problem to Plan
+```text
+$brainstorm A writer lost their last paragraph after refreshing the editor. Help me define the fix.
+```
 
-One detail changes the scope of the fix: did the writer see *Saved* before refreshing? Suppose they confirm they did, and that recovery while a save is in progress is outside this request. Problem reads its understanding back to the requester. A correction reopens the affected question. Once the outcome is clear, the requester can pass this brief to Plan in the same chat or a fresh one.
+The agent checks how the editor signals a save and asks whether the writer saw *Saved* before refreshing. That detail separates a broken save confirmation from recovery of an unfinished edit. Suppose the writer confirms they saw *Saved*, and you exclude recovery while a save is still in progress.
 
-> **User report:** “I saw *Saved*, refreshed the editor, and lost my last paragraph.”
->
-> **Expected outcome:** Once the editor shows *Saved*, refreshing the same draft restores the latest edit.
->
-> **Scope:** This covers edits the editor has acknowledged as saved.
->
-> **Success check:** Add a paragraph, wait for *Saved*, refresh, and compare the restored paragraph with the edit.
->
-> **Open question:** Where is the edit lost?
+The agent can now present a brief for topic `draft-saving`, revision `r1`. Its main check might read as follows.
 
-Paste the brief into a fresh chat, select **Plan**, and ask it to prepare the work. The acceptance check is already clear. If locating the failure would change the scope of the fix, Plan can make that investigation the first task. [Example task dependency](../skills/plan/references/topic-and-tasks.md#example-dependency)
+> Add a distinct paragraph to an existing draft. Wait for *Saved* and immediately refresh the same draft. The restored text must include the exact paragraph. A refresh while the editor still shows *Saving* is outside this request.
 
-For example, the topic might be `draft-saving`, revision `r1`. The topic succeeds when the restored text matches the acknowledged edit. One possible split is:
+If you only wanted a diagnosis, ask Brainstorm to explain where the text was lost and stop with the evidence. That investigation requires no brief or journal.
 
-| Task | What the team can accept | Dependency |
-|---|---|---|
-| T1 · Reproduce the loss | A repeatable sequence and observations showing where the acknowledged text is lost, or a record of what the bounded investigation could establish. | Ready to start. |
-| T2 · Preserve acknowledged edits | On the revised editor, the same sequence restores the exact paragraph. A regression check covers that sequence. | Needs a reproduction and evidence locating the loss. An inconclusive T1 leaves T2 blocked. |
+## Decide whether to plan
 
-If the cause is known and the change is local, one task can cover the fix and the regression check. To challenge the plan first, give Review the topic and brief. It can flag missing coverage, a dependency that prevents work from starting, or a criterion nobody can test. Plan can use those findings to revise the topic before implementation.
+```text
+$plan I accept draft-saving brief r1. Prepare a plan for the acknowledged-save case.
+```
 
-## Execute a task or the whole topic
+Suppose the agent reproduces the failure with a delayed server response. The editor shows *Saved* as soon as it sends the request. Refreshing then reads the previous version. The agent proposes plan `p1` with a single task, `T1`, to tie confirmation to the acknowledged edit and add a regression test.
 
-Ask “Complete T1 and return the reproduction steps and evidence,” or select the whole topic to include implementation and the combined acceptance check. The coordinator handles closely coupled steps itself. When work can be delegated, each worker gets a task ID, its inputs, its write scope, and the evidence to return. The coordinator integrates the changes and checks the combined behavior.
+The test holds the response open, checks that the editor still shows *Saving*, then releases the response. As soon as *Saved* appears, the test reloads the draft and compares its contents with the original edit. This catches a premature confirmation even when a fast server would hide the defect.
 
-Suppose investigation reveals that the editor also displays *Saved* while offline. Should that promise survive a refresh before the server receives the edit? The requester owns that product decision. The coordinator describes what each choice would mean and continues any independent work, such as reproducing the online case. If offline recovery enters scope, update the topic revision and its criteria before implementing it. If the answer has to wait, a checkpoint records the affected task, revision, evidence, and next safe step.
+Review the [plan](../skills/plan/assets/plan.md) and [task card](../skills/plan/assets/task.md) formats if you want to understand the handoff. The agent preserves the accepted `brainstorm.md`, proposed `plan.md` and `tasks/T1.md` together. Your decision goes into the [shared journal](../skills/plan/references/journal.md) separately, so the files you read stay unchanged.
 
-## Verify, correct, and recheck
+## Assign the work
 
-For the fix itself, Execute records the author’s regression check and requests independent verification against the exact revision. A behavior reviewer gets the brief and tries the writer’s sequence. A separate implementation reviewer inspects the changed code and its failure paths. Other applicable checks cover the design choice, documented project rules, and efficiency when resource use matters. Reviewers start with the relevant evidence and form their own conclusions before seeing other verdicts.
+```text
+$execute I accept plan p1 for draft-saving. Execute the whole plan and show the result of the delayed-response test.
+```
 
-Suppose a reviewer reproduces the loss when refreshing immediately after *Saved*. The report gives the revision, steps, expected text, and observed text. Execute takes the finding back to an implementer. A reviewer checks the corrected revision and repeats the affected checks. When all mandatory checks pass, the coordinator can hand back a verified result. If required evidence or an independent check is missing, the handoff names what remains open.
+For one card the primary agent implements the change. For several cards it coordinates distinct implementers and checks dependencies before dispatch. If your selection needs work outside it, the agent explains the available choices and waits for your decision.
 
-Choose standalone **Review** when you want another assessment of the plan, the delivered fix, or a revision after feedback. Provide the applicable criteria and exact target, plus the earlier report for a re-review. A new chat can follow the finding from the original requirement to the correction using those references.
+Suppose the editor also shows *Saved* for changes queued offline. Does that promise require local recovery after refresh? If the brief leaves this unresolved, Execute pauses affected work and continues independent checks where possible. You can ask Brainstorm to revisit the promise. If the promise holds and only the approved design needs to change, ask Plan to revise it. Accept the revised inputs and explicitly assign the work again.
+
+## Check the result
+
+Execute runs the author's checks and arranges independent review of the exact result. One reviewer tries the writer's sequence. Another inspects the implementation and failure paths. A test reviewer checks whether the regression test would catch the original failure.
+
+Suppose a reviewer types a second paragraph before the first save returns. If the first response marks both paragraphs *Saved*, refreshing can still lose the second one. For an in-scope defect, Execute corrects the implementation, checks the earlier finding on the new version and obtains a fresh full review. The handoff identifies the verified version, evidence and remaining limits. A missing required check keeps verification open.
+
+## Request a separate audit
+
+You can start [Review](../skills/review/SKILL.md) directly on an existing change, even without a brief, plan or journal. Identify the version, comparison base and decision you need help making.
+
+```text
+$review Review the current editor PR against its base for release readiness. Pay special attention to overlapping saves.
+```
+
+“Especially” prioritizes a concern within a full review. “Only” limits both the checks and the verdict. For a single question, try the [focused review helper](../skills/independent-review/SKILL.md).
+
+```text
+$independent-review Check only whether an earlier save response can mark a later edit as saved on this revision.
+```
+
+Review leaves the change and execution records untouched. To request corrections, give Execute the report and identify the authorized work. For a re-review, supply the earlier report and corrected version. Review checks prior findings first and then reassesses the full change unless you explicitly narrow the scope.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Engineering G · Independent Check"
+  short_description: "Check selected claims in separate fresh contexts"
