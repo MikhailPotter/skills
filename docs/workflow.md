@@ -42,7 +42,7 @@ Suppose the editor also shows *Saved* for changes queued offline. Does that prom
 
 Execute runs the author's checks and arranges independent review of the exact result. One reviewer tries the writer's sequence. Another inspects the implementation and failure paths. A test reviewer checks whether the regression test would catch the original failure.
 
-Suppose a reviewer types a second paragraph before the first save returns. If the first response marks both paragraphs *Saved*, refreshing can still lose the second one. For an in-scope defect, Execute corrects the implementation, checks the earlier finding on the new version and obtains a fresh full review. The handoff identifies the verified version, evidence and remaining limits. A missing required check keeps verification open.
+Suppose a reviewer types a second paragraph before the first save returns. If the first response marks both paragraphs *Saved*, refreshing can still lose the second one. Execute batches in-scope blockers and checks the fixes and affected paths on the new version. A change to shared save ordering with uncertain impact requires full review. Each mandatory role assesses the current result. The default budget allows three corrected submissions per logical task. A remaining blocker stops verification and the handoff explains what would allow work to resume. The handoff identifies the verified version, evidence and remaining limits. A missing required check keeps verification open.
 
 ## Request a separate audit
 
@@ -58,4 +58,4 @@ $review Review the current editor PR against its base for release readiness. Pay
 $independent-review Check only whether an earlier save response can mark a later edit as saved on this revision.
 ```
 
-Review leaves the change and execution records untouched. To request corrections, give Execute the report and identify the authorized work. For a re-review, supply the earlier report and corrected version. Review checks prior findings first and then reassesses the full change unless you explicitly narrow the scope.
+Review leaves the change and execution records untouched. To request corrections, give Execute the report and identify the authorized work. For a re-review, supply the earlier report and corrected version. Review checks open, corrected and affected prior findings first and then reassesses the full change unless you explicitly narrow the scope.

@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.2.2 (local)
+
+- Execute starts with a full assessment. For isolated corrections, check the cumulative changes, relevant history, affected behavior and evidence for unchanged obligations. Require current decisions from all applicable roles. Expand to full coverage when impact is uncertain.
+- Keep a shared allowance of three automatic corrected submissions after initial discovery for the same task by default. A remaining blocker stops verification. The coordinator enforces this policy using the journal and handoff. The journal schema and CLI are unchanged.
+- Limit confirmation to one batch and at most one follow-up per candidate. Preserve unresolved evidence. A standalone Review remains a full read-only audit unless explicitly narrowed.
+- Built directly on v0.2.0. No project data migration is needed.
+
 ## v0.2.0
 
 - `brainstorm` replaces `problem`. Ask a standalone question or agree on a brief before planning.

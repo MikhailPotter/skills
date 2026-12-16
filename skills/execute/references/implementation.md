@@ -14,6 +14,8 @@ Before adding a dependency, verify the plan's assessment still covers the **exac
 
 ## Build one solution
 
+For a defect, derive the violated rule and its boundary from the contract and caller behavior. Before editing, choose a finite regression set with the original failing input, representative meaning-preserving variants, and a control where the outcome must differ. For example, a reader preserving repeated values should preserve both adjacent and separated duplicates in order, while distinct items must stay distinct. Check the real consumer. Fix the demonstrated cause. Keep each counterexample without enumerating every possible spelling or silently expanding the contract.
+
 Check whether an existing mechanism or deletion suffices. Separate necessary preparatory refactoring and preserve behavior. Keep the change within the card. Use focused checks as each scenario starts working. Simplify locally and rerun. After related scenarios, review the whole structure. Share an abstraction only when there is a common rule and a demonstrated benefit. Similar code may implement different obligations.
 
 For complex conditional logic, even a single handler, record allowed outcomes, a forbidden combination and the transition that might create it. Identify the owner and compare actual enforcement with excluding the combination through the state or data model or ownership boundary. Check reachability, including failure, cancellation and retry where applicable. Explain the tradeoff, remaining runtime checks and evidence for the actual representation, including a decision to retain it.

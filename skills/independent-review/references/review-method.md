@@ -23,7 +23,7 @@ Before raising a material finding, test the strongest plausible explanation that
 | A design creates material risk | Verified premises, reachable scenario, mechanism, impact and remaining uncertainty. Distinguish exposure from an incident |
 | Performance improved | Comparable baseline, target, workload, configuration, measurement method and variability adequate for the claim |
 
-Send every claimed behavioral failure to the coordinator for [separate confirmation](independence.md), even if discovered while checking another report. Written contradictions, rule violations and reasoned design risks stand on their own evidence. An unavailable runtime check leaves runtime behavior open.
+Send every claimed behavioral failure to the coordinator for [bounded confirmation](independence.md), even if discovered while checking another report. Written contradictions, rule violations and reasoned design risks stand on their own evidence. An unavailable runtime check leaves runtime behavior open.
 
 For intermittent failures, preserve the original trace and verify the measurement. Prefer a reproducible event order. Otherwise specify conditions, stopping rule and interpretation **before** a series, then retain all outcomes. One successful attempt cannot refute a rare failure. Distinguish independently confirmed, refuted with evidence, observed but unconfirmed, and untestable cases. Never repeat an irreversible action for proof.
 
@@ -69,8 +69,8 @@ Assess each dimension separately.
 
 ## Reconciliation
 
-Keep every substantiated in-scope finding, even one raised by a single reviewer or one that does not block. First obtain a separate outcome for each behavioral report. Merge duplicates only when version, condition, promise and mechanism match, retaining IDs and evidence from all sources. Group distinct manifestations only around a demonstrated common cause. Preserve each trigger, consequence and recheck. A shared file or symptom is insufficient.
+Keep every substantiated in-scope finding, even one raised by a single reviewer or one that does not block. First record the confirmation status of each behavioral report, including unresolved cases. Merge duplicates only when version, condition, promise and mechanism match, retaining IDs and evidence from all sources. Group distinct manifestations only around a demonstrated common cause. Preserve each trigger, consequence and recheck. A shared file or symptom is insufficient.
 
-For conflicting conclusions compare versions, modes, criteria and inputs. Different cases may both be valid. Write down incompatible predictions and run the check that distinguishes them. Give an unresolved material dispute to a fresh independent reviewer with neutral facts from both sides. Preserve uncertainty if it remains. A vote cannot settle it. Route any newly observed behavioral failure for independent confirmation.
+For conflicting conclusions compare versions, modes, criteria and inputs. Different cases may both be valid. Write down incompatible predictions and run the check that distinguishes them. Use a fresh independent reviewer with neutral facts from both sides within the remaining confirmation batches. Preserve uncertainty if it remains. A vote cannot settle it. Record new failures even after the last batch. Do not start a new chain.
 
 Keep a short reason in the current review record for withdrawing a material suspicion, such as a refuting control, duplicate ID or inapplicable contract. Show withdrawn items when requested or material to the conclusion. Missing evidence alone cannot refute a claim.

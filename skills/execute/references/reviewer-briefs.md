@@ -60,11 +60,11 @@ Use separate fresh reviewers. These assignments receive the specified evidence a
 
 **Previous findings.** Give the prior IDs, history, versions, original criteria and evidence to the history reviewer only.
 
-> On the pinned current version, check each previous item. Verify whether the cause remains, repeat the scenario under comparable conditions and test adjacent valid behavior. For written or design findings check the original grounds. Verify reasons for rejected or obsolete items. Return each ID, version, observation, disposition and limits. Return any new or persisting failures to the coordinator.
+> On the pinned current version, check open, newly corrected and materially affected items within scope. Verify whether the cause remains, repeat the scenario under comparable conditions and test adjacent valid behavior. For written or design findings check the original grounds. Retain previous dispositions unless new evidence undermines them. Return each ID, version, observation, disposition and limits. Return any new or persisting failures to the coordinator.
 
-**Confirmation.** Give the applicable requirement, exact version, conditions and reproduction for each reported behavioral failure. A batch may cover other reviewers' observations on one version.
+**Confirmation.** Give the applicable requirement, exact version, conditions and reproduction for each assigned case within the confirmation limits. A batch may cover other reviewers' observations on one version.
 
-> Derive the expectation yourself from the contract. Safely repeat each case on this exact version and record each outcome separately, including intermittent evidence and inconclusive attempts. Report any distinct new failure as an initial observation for someone else to confirm. Stop after returning the results.
+> Derive the expectation yourself from the contract. Safely repeat each case on this exact version and record each outcome separately, including intermittent evidence and inconclusive attempts. Report any distinct new failure separately with its evidence and limits. Never delegate. Stop after returning the results.
 
 **Dispute.** Give the requirement, version, factual observations on both sides, conditions and competing predictions without preferences or votes.
 
