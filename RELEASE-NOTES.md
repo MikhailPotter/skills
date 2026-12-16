@@ -1,11 +1,16 @@
 # Release notes
 
-## v0.2.2 (local)
+## v0.2.2
 
-- Execute starts with a full assessment. For isolated corrections, check the cumulative changes, relevant history, affected behavior and evidence for unchanged obligations. Require current decisions from all applicable roles. Expand to full coverage when impact is uncertain.
-- Keep a shared allowance of three automatic corrected submissions after initial discovery for the same task by default. A remaining blocker stops verification. The coordinator enforces this policy using the journal and handoff. The journal schema and CLI are unchanged.
-- Limit confirmation to one batch and at most one follow-up per candidate. Preserve unresolved evidence. A standalone Review remains a full read-only audit unless explicitly narrowed.
-- Built directly on v0.2.0. No project data migration is needed.
+This release limits automatic review loops while keeping independent checks on the final result.
+
+- **Execute** starts with a full review. After an isolated fix, reviewers check the cumulative changes, affected behavior and evidence that other guarantees still hold. Uncertain impact, contract changes and integration require full coverage.
+- By default, each task gets up to three corrected submissions after the initial review. Changing the owner, branch or reported cause does not reset the count. A remaining blocker or missing mandatory evidence prevents verification.
+- Reviewers collect behavioral failures into one confirmation batch with at most one follow-up per candidate. They retain unresolved observations. A standalone **Review** remains a full read-only audit unless explicitly narrowed.
+
+### Upgrading from v0.2.0
+
+Update all five skills together so they share the same review rules. The coordinator tracks the limits using the existing journal and handoff. The journal schema and CLI are unchanged. No project data migration is needed.
 
 ## v0.2.0
 
